@@ -1,21 +1,21 @@
-﻿{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Sid": "GitHubActionsOIDCTrust",
-      "Effect": "Allow",
-      "Principal": {
-        "Federated": "arn:aws:iam::599151709768:oidc-provider/token.actions.githubusercontent.com"
-      },
-      "Action": "sts:AssumeRoleWithWebIdentity",
-      "Condition": {
-        "StringEquals": {
-          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
-        },
-        "StringLike": {
-          "token.actions.githubusercontent.com:sub": "repo:Affanasrar/ecs-commerce-demo:environment:production"
-        }
-      }
-    }
-  ]
+{
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Effect":  "Allow",
+                          "Sid":  "GitHubActionsOIDCTrust",
+                          "Principal":  {
+                                            "Federated":  "arn:aws:iam::599151709768:oidc-provider/token.actions.githubusercontent.com"
+                                        },
+                          "Condition":  {
+                                            "StringLike":  {
+                                                               "token.actions.githubusercontent.com:sub":  "repo:Affanasrar/ecs-commerce-demo:environment:production"
+                                                           },
+                                            "StringEquals":  {
+                                                                 "token.actions.githubusercontent.com:aud":  "sts.amazonaws.com"
+                                                             }
+                                        },
+                          "Action":  "sts:AssumeRoleWithWebIdentity"
+                      }
+                  ]
 }
